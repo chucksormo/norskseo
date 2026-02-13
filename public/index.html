@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NorskSEO — AI-drevet SEO-innhold for norske bedrifter</title>
+  <meta name="description" content="Generer SEO-optimaliserte bloggartikler på norsk med AI. Spar tusenvis på byrå — få profesjonelt innhold på sekunder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface2: #1e1e1e;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.15);
+      --green: #22c55e;
+      --orange: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 400px;
+      background: radial-gradient(ellipse, var(--accent-glow), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .hero-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 2rem;
+      margin: 1rem auto 0;
+      max-width: 700px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color 0.3s;
+    }
+    .feature-card:hover { border-color: var(--accent); }
+    .feature-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+    }
+    .price-card.popular {
+      border-color: var(--accent);
+      box-shadow: 0 0 40px var(--accent-glow);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 0.25rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0.5rem 0;
+    }
+    .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+    .price-features {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .price-features li {
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .price-features li::before {
+      content: '✓ ';
+      color: var(--green);
+      font-weight: 600;
+    }
+    .price-btn {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      text-decoration: none;
+    }
+    .price-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .price-card.popular .price-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* Demo */
+    #demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem;
+      max-width: 900px;
+      margin: 3rem auto;
+    }
+    .demo-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .demo-form .full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    input::placeholder { color: #555; }
+    .generate-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s;
+      font-family: inherit;
+    }
+    .generate-btn:hover { opacity: 0.9; }
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Article output */
+    .article-output {
+      margin-top: 2rem;
+      display: none;
+    }
+    .article-output.visible { display: block; }
+    .article-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-header h3 { font-size: 1rem; color: var(--green); }
+    .article-meta { font-size: 0.8rem; color: var(--text-muted); }
+    .article-content {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    .article-content h1 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text); }
+    .article-content h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; color: var(--text); }
+    .article-content p { margin-bottom: 1rem; color: var(--text-muted); }
+    .article-content ul, .article-content ol { margin: 0.5rem 0 1rem 1.5rem; color: var(--text-muted); }
+    .article-content a { color: var(--accent); }
+    .article-footer {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--surface2);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+    }
+    .loading.visible { display: block; }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Compare */
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .compare-card.bad { border-color: #ef4444; }
+    .compare-card.good { border-color: var(--green); }
+    .compare-card h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+    .compare-card ul { list-style: none; }
+    .compare-card ul li {
+      padding: 0.35rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .compare-card.bad li::before { content: '✗ '; color: #ef4444; }
+    .compare-card.good li::before { content: '✓ '; color: var(--green); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 2rem auto 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .demo-form { grid-template-columns: 1fr; }
+      .compare { grid-template-columns: 1fr; }
+      .stats { gap: 1.5rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Norsk<span>SEO</span></div>
+    <div class="nav-links">
+      <a href="#features">Funksjoner</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Priser</a>
+      <a href="#demo" class="nav-cta">Prøv gratis →</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="badge">🇳🇴 Laget for norske bedrifter</div>
+    <h1>SEO-innhold som <em>faktisk ranker</em> på Google.no</h1>
+    <p>Generer profesjonelle, SEO-optimaliserte artikler på norsk med AI. Spar 15-30K/mnd på byrå — få bedre innhold på sekunder.</p>
+    <a href="#demo" class="hero-cta">Prøv gratis demo ↓</a>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">30s</div>
+        <div class="stat-label">Genereringstid</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">SEO-score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1/10</div>
+        <div class="stat-label">av byråkostnad</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Hvorfor NorskSEO?</h2>
+    <p class="section-sub">De fleste AI-verktøy forstår ikke norsk SEO. Vi gjør det.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🇳🇴</div>
+        <h3>Ekte norsk bokmål</h3>
+        <p>Ikke oversatt engelsk — naturlig norsk som leser seg bra og treffer riktig tone for ditt marked.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>SEO-optimalisert</h3>
+        <p>H1/H2-struktur, meta-beskrivelser, keyword-plassering, interne lenker — alt på plass automatisk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>30 sekunder</h3>
+        <p>Fra søkeord til ferdig artikkel. Publiser direkte eller rediger — du sparer timer, ikke minutter.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Bransjetilpasset</h3>
+        <p>Fortell oss hva bedriften din gjør — AI-en tilpasser tone, faguttrykk og CTA til din bransje.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>1/10 av byråpris</h3>
+        <p>SEO-byråer tar 15-30K/mnd. Med NorskSEO får du ubegrenset innhold for en brøkdel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Publiser overalt</h3>
+        <p>Eksporter som HTML, Markdown eller ren tekst. Funker med WordPress, Shopify, Wix — alt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section>
+    <h2>SEO-byrå vs NorskSEO</h2>
+    <p class="section-sub">Se forskjellen selv.</p>
+    <div class="compare">
+      <div class="compare-card bad">
+        <h3>🏢 Tradisjonelt SEO-byrå</h3>
+        <ul>
+          <li>15 000 – 30 000 kr/mnd</li>
+          <li>2-4 artikler per måned</li>
+          <li>3-5 dager leveringstid</li>
+          <li>Ofte generic, ikke bransjetilpasset</li>
+          <li>Bindingstid 6-12 måneder</li>
+          <li>Begrenset revisjon</li>
+        </ul>
+      </div>
+      <div class="compare-card good">
+        <h3>🚀 NorskSEO</h3>
+        <ul>
+          <li>990 – 2 990 kr/mnd</li>
+          <li>Ubegrenset antall artikler</li>
+          <li>30 sekunder leveringstid</li>
+          <li>Skreddersydd for din bransje</li>
+          <li>Ingen bindingstid</li>
+          <li>Uendelige revisjoner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section>
+    <div id="demo">
+      <h2>🧪 Prøv selv — gratis demo</h2>
+      <p class="section-sub">Se hva NorskSEO kan lage for din bedrift. Ingen registrering, ingen kredittkort.</p>
+      
+      <div class="demo-form">
+        <div>
+          <label for="businessName">Bedriftsnavn</label>
+          <input type="text" id="businessName" placeholder="F.eks. Oslo Rørlegger AS">
+        </div>
+        <div>
+          <label for="businessType">Bransje</label>
+          <select id="businessType">
+            <option value="rørlegger">Rørlegger</option>
+            <option value="elektriker">Elektriker</option>
+            <option value="frisør">Frisør</option>
+            <option value="restaurant">Restaurant/café</option>
+            <option value="nettbutikk">Nettbutikk</option>
+            <option value="advokat">Advokatfirma</option>
+            <option value="regnskapsfører">Regnskapsfører</option>
+            <option value="treningssenter">Treningssenter</option>
+            <option value="tannlege">Tannlege</option>
+            <option value="eiendomsmegler">Eiendomsmegler</option>
+            <option value="annet" selected>Annet</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="keyword">Hovedsøkeord du vil ranke for</label>
+          <input type="text" id="keyword" placeholder="F.eks. rørlegger oslo, beste frisør oslo, billig regnskapsfører">
+        </div>
+        <div class="full">
+          <button class="generate-btn" id="generateBtn" onclick="generateArticle()">
+            ✨ Generer SEO-artikkel gratis
+          </button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Genererer SEO-optimalisert artikkel på norsk...</p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Dette tar ca 15-30 sekunder</p>
+      </div>
+
+      <div class="article-output" id="articleOutput">
+        <div class="article-header">
+          <h3>✅ Artikkel generert!</h3>
+          <span class="article-meta" id="articleMeta"></span>
+        </div>
+        <div class="article-content" id="articleContent"></div>
+        <div class="article-footer">
+          Laget med NorskSEO — <a href="#pricing" style="color: var(--accent);">Oppgrader for ubegrenset innhold</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <h2>Enkel prising, ingen bindingstid</h2>
+    <p class="section-sub">Start gratis. Oppgrader når du ser resultater.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Gratis</h3>
+        <div class="price">0 kr<span>/mnd</span></div>
+        <ul class="price-features">
+          <li>3 artikler per måned</li>
+          <li>Norsk bokmål</li>
+          <li>SEO-optimalisert</li>
+          <li>HTML-eksport</li>
+        </ul>
+        <a href="#demo" class="price-btn">Kom i gang</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">Mest populær</div>
+        <h3>Pro</h3>
+        <div class="price">990 kr<span>/mnd</span></div>
+        <ul class="price-features">
+          <li>30 artikler per måned</li>
+          <li>Bransjetilpasset tone</li>
+          <li>Meta-beskrivelser</li>
+          <li>Interne lenke-forslag</li>
+          <li>WordPress-integrasjon</li>
+          <li>Prioritert support</li>
+        </ul>
+        <a href="#" class="price-btn">Kommer snart</a>
+      </div>
+      <div class="price-card">
+        <h3>Business</h3>
+        <div class="price">2 990 kr<span>/mnd</span></div>
+        <ul class="price-features">
+          <li>Ubegrenset artikler</li>
+          <li>Alt i Pro +</li>
+          <li>Keyword research</li>
+          <li>Konkurrentanalyse</li>
+          <li>Bulk-generering</li>
+          <li>API-tilgang</li>
+          <li>Dedikert support</li>
+        </ul>
+        <a href="#" class="price-btn">Kommer snart</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="text-align: center; padding: 4rem 2rem;">
+    <h2>Klar for å dominere Google.no?</h2>
+    <p class="section-sub">Prøv NorskSEO gratis i dag — ingen registrering nødvendig.</p>
+    <a href="#demo" class="hero-cta">Prøv gratis demo ↑</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 NorskSEO. Laget med ❤️ i Norge.</p>
+  </footer>
+
+  <script>
+    async function generateArticle() {
+      const businessName = document.getElementById('businessName').value.trim();
+      const keyword = document.getElementById('keyword').value.trim();
+      const businessType = document.getElementById('businessType').value;
+      const btn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const output = document.getElementById('articleOutput');
+
+      if (!businessName || !keyword) {
+        alert('Fyll inn bedriftsnavn og søkeord!');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Genererer...';
+      loading.classList.add('visible');
+      output.classList.remove('visible');
+
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ businessName, keyword, businessType })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          alert('Feil: ' + data.error);
+          return;
+        }
+
+        document.getElementById('articleContent').innerHTML = data.article;
+        document.getElementById('articleMeta').textContent = 
+          `${businessName} · "${keyword}" · ${new Date().toLocaleDateString('nb-NO')}`;
+        output.classList.add('visible');
+
+        output.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        alert('Noe gikk galt. Prøv igjen!');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ Generer SEO-artikkel gratis';
+        loading.classList.remove('visible');
+      }
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
